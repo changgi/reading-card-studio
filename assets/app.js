@@ -465,6 +465,8 @@ function escHtml(s) {
 const escAttr = escHtml;
 
 function boot() {
+  const hero = $("#hero-specimen");
+  if (hero && !KO) hero.setAttribute("src", "assets/specimen-en.svg");
   bind();
   loadSample();
 }
