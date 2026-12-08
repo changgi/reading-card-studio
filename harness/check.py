@@ -47,7 +47,7 @@ def png_size(path: pathlib.Path):
 def h1_files() -> None:
     need = [
         "index.html", "og.png", "robots.txt", "sitemap.xml", "manifest.webmanifest",
-        "assets/app.css", "assets/app.js", "assets/spec.js", "assets/specimen.svg",
+        "assets/app.css", "assets/app.js", "assets/spec.js", "assets/specimen.svg", "assets/specimen-en.svg",
         "assets/favicon.svg", "assets/favicon-32.png", "assets/apple-touch-icon.png",
         "data/sample-spec.json", "data/sample-spec-en.json", "data/i18n-ko-en.json", "i18n.js",
         "README.md", "LICENSE",
