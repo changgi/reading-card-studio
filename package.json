@@ -1,0 +1,17 @@
+{
+  "name": "reading-card-studio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "판독 카드 — 기록물 한 면에 읽히는 것만 표시하고 검사해 인쇄 가능한 카드로",
+  "license": "MIT",
+  "scripts": {
+    "test": "vitest run --pool=forks",
+    "test:watch": "vitest",
+    "e2e": "python3 scripts/e2e_check.py",
+    "check": "python3 harness/check.py"
+  },
+  "devDependencies": {
+    "vitest": "^2.1.9"
+  }
+}

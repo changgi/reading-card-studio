@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>판독 카드 — 읽히는 것만 표시하기</title>
+<meta name="description" content="기록물 이미지 위에 읽히는 곳과 읽히지 않는 곳을 표시하고, 추정 어휘·신원 단정·한계 누락을 검사해 판독 카드 한 장으로 만듭니다. 이미지는 브라우저를 떠나지 않습니다.">
+<link rel="canonical" href="https://changgi.github.io/reading-card-studio/">
+<meta name="theme-color" content="#f4efe3">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Reading Card">
+<meta property="og:title" content="읽히는 것만, 표시합니다">
+<meta property="og:description" content="기록물 한 면에 읽힘·일부·판독 불가를 표시하고, 추정과 단정을 검사해 카드 한 장으로. 이미지는 전송되지 않습니다.">
+<meta property="og:url" content="https://changgi.github.io/reading-card-studio/">
+<meta property="og:image" content="https://changgi.github.io/reading-card-studio/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="판독 카드 화면 — 표본 카드에 번호 표시와 판독 한계가 붙은 모습">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="판독 카드 — 읽히는 것만 표시하기">
+<meta name="twitter:description" content="기록물 이미지에 읽힘·일부·판독 불가를 표시하고, 추정 어휘와 한계 누락을 검사해 카드 한 장으로 만듭니다.">
+<meta name="twitter:image" content="https://changgi.github.io/reading-card-studio/og.png">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="assets/app.css" as="style">
+<link rel="stylesheet" href="assets/app.css">
+<script src="i18n.js" data-base="ko" data-slot=".topbar__inner" data-ink="dark" defer></script>
+<style>
+  :focus-visible { outline: 2px solid #8a3033; outline-offset: 2px; }
+  a, button, input, select, textarea, summary, [role="button"] { touch-action: manipulation; }
+  html { overflow-x: clip; }
+</style>
+<script>
+/* 언어를 첫 페인트 전에 정한다 — ?lang → localStorage → 시간대·브라우저 언어. */
+(function () {
+  try {
+    var p = new URLSearchParams(location.search).get('lang');
+    var s = null;
+    try { s = localStorage.getItem('i18n-lang'); } catch (e) {}
+    var l = (p === 'en' || p === 'ko') ? p : (s === 'en' || s === 'ko') ? s :
+      ((Intl.DateTimeFormat().resolvedOptions().timeZone === 'Asia/Seoul' ||
+        String(navigator.language || '').toLowerCase().indexOf('ko') === 0) ? 'ko' : 'en');
+    document.documentElement.lang = l;
+    document.documentElement.setAttribute('data-lang', l);
+    document.documentElement.setAttribute('data-i18n-source', (p === 'en' || p === 'ko') ? 'url' : (s ? 'stored' : 'auto'));
+  } catch (e) {}
+})();
+</script>
+</head>
+<body>
+
+<a class="skip" href="#stage-sec">표시할 이미지로 바로 가기</a>
+
+<header class="topbar">
+  <div class="wrap topbar__inner">
+    <a class="brand" href="./" aria-label="판독 카드 홈">
+      <span class="brand__mark" aria-hidden="true">RC</span>
+      <span class="brand__name"><b>Reading Card</b><span>판독 카드</span></span>
+    </a>
+    <nav class="topnav" aria-label="주요 섹션">
+      <a href="#meta-sec">카드 정보</a>
+      <a href="#stage-sec">표시</a>
+      <a href="#lint-sec">검사</a>
+      <a href="#preview-sec">카드</a>
+      <a href="#method">규칙</a>
+      <a href="https://github.com/changgi/reading-card-studio">소스</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero__grid">
+    <div>
+      <p class="eyebrow">Reading discipline</p>
+      <h1 id="hero-title">읽히는 것만,<br><em>표시합니다</em></h1>
+      <p class="lede">기록물 한 면 위에 읽히는 곳과 읽히지 않는 곳을 나눠 표시하고, 그 옆에 근거와 한계를 적습니다. 추정 어휘·화면 밖 신원 단정·한계 누락을 검사해, 그대로 인쇄할 수 있는 판독 카드 한 장으로 만듭니다.</p>
+      <div class="cta-row">
+        <button class="btn" id="load-sample" type="button">표본 카드로 시작</button>
+        <a class="btn ghost" href="#stage-sec">내 기록물 올리기</a>
+      </div>
+      <ul class="proof">
+        <li><b>3단계</b><span>읽힘 · 일부 · 판독 불가</span></li>
+        <li><b>0 전송</b><span>이미지가 서버로 가지 않음</span></li>
+        <li><b>22종</b><span>생성 전 검사 규칙</span></li>
+      </ul>
+    </div>
+
+    <aside class="specimen" aria-label="표본 카드 요약">
+      <div class="specimen__head">
+        <b>표본 카드</b>
+        <span>합성 도해 · 10개 표시</span>
+      </div>
+      <div class="specimen__body">
+        <img src="assets/specimen.svg" width="1000" height="700" alt="판독 연습용 표본 카드 도해 — 표 위에 번호 표시가 놓일 자리">
+        <div class="tally">
+          <div class="tally__item t-read"><b>4</b><span>읽힘</span></div>
+          <div class="tally__item t-partial"><b>5</b><span>일부</span></div>
+          <div class="tally__item t-unread"><b>1</b><span>판독 불가</span></div>
+        </div>
+      </div>
+      <div class="specimen__foot">
+        <span>검사 통과 · 경고 0</span>
+        <span><b>카드</b> 인쇄 가능</span>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section id="meta-sec" class="sec" aria-labelledby="meta-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">01 — 카드 정보</p>
+      <h2 id="meta-title">이 카드가 무엇을 다루는지 먼저 적습니다</h2>
+      <p class="sec__lede">제목·식별번호·생산·소재·시기·권리는 여섯 줄이 고정입니다. 권리는 등급(B·C)으로 시작해야 하고, 비어 있으면 생성되지 않습니다 — 공개 전 관문이기 때문입니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="field-grid">
+        <label class="field field--block"><span>제목</span><input type="text" id="spec-title" autocomplete="off"></label>
+        <label class="field field--block"><span>부제</span><input type="text" id="spec-subtitle" autocomplete="off"></label>
+        <label class="field field--block field--wide"><span>약속 — 이 카드가 하지 않는 일</span><input type="text" id="spec-promise" autocomplete="off"></label>
+      </div>
+      <div class="panel__head">
+        <h3>기록 정보</h3>
+        <button class="btn small ghost" id="add-meta" type="button">행 추가</button>
+      </div>
+      <div class="table-scroll">
+        <table class="grid meta-edit" id="meta-table">
+          <thead><tr><th>항목</th><th>값</th><th><span class="visually-hidden">삭제</span></th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stage-sec" class="sec sec--alt" aria-labelledby="stage-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">02 — 표시</p>
+      <h2 id="stage-title">이미지 위를 끌어 상자를 그리세요</h2>
+      <p class="sec__lede">상자를 그리면 표시가 하나 생깁니다. 무엇이 보이는지(관찰), 왜 그렇게 읽는지(근거), 무엇을 확정하지 않았는지(한계)를 적습니다. 한계를 비우면 검사에서 막힙니다.</p>
+    </div>
+
+    <div class="panel stage-panel">
+      <div class="toolbar">
+        <label class="file">
+          <input type="file" id="image-input" accept="image/png,image/jpeg,image/webp,image/svg+xml">
+          <span>이미지 올리기</span>
+        </label>
+        <button class="btn small ghost" id="use-specimen" type="button">표본 도해로 되돌리기</button>
+        <div class="toolbar__right">
+          <button class="btn small" id="add-marker" type="button">표시 추가</button>
+        </div>
+      </div>
+      <div class="stage" id="stage" tabindex="0" role="application" aria-label="표시할 이미지 — 끌어서 상자 그리기">
+        <img id="stage-img" src="assets/specimen.svg" width="1000" height="700" alt="표시할 기록물 이미지">
+        <div class="stage__marks" id="stage-marks" aria-hidden="true"></div>
+      </div>
+      <p class="hint" id="stage-status">표본 도해가 열려 있습니다. 끌어서 상자를 그리면 표시가 추가됩니다.</p>
+
+      <div class="marker-list" id="marker-list"></div>
+    </div>
+  </div>
+</section>
+
+<section id="lint-sec" class="sec" aria-labelledby="lint-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">03 — 검사</p>
+      <h2 id="lint-title">생성 전에, 규율부터</h2>
+      <p class="sec__lede">원본의 검사기는 경고가 하나도 없는 것이 오히려 경고라고 적었습니다. 여기서는 오류가 하나라도 있으면 카드 생성이 막히고, 경고는 남긴 채 생성할 수 있습니다.</p>
+    </div>
+
+    <div class="panel">
+      <div class="lint-head">
+        <div class="lint-count">
+          <b id="lint-errors">0</b><span>오류</span>
+        </div>
+        <div class="lint-count">
+          <b id="lint-warnings">0</b><span>경고</span>
+        </div>
+        <p class="lint-gate" id="lint-gate">—</p>
+      </div>
+      <ul class="lint-list" id="lint-list"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="preview-sec" class="sec sec--alt" aria-labelledby="preview-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">04 — 카드</p>
+      <h2 id="preview-title">그대로 인쇄되는 한 장</h2>
+      <p class="sec__lede">미리보기는 실제로 내려받는 카드와 같은 HTML입니다. 이미지를 올렸다면 그 이미지가 카드 안에 함께 들어갑니다(외부 링크 없음).</p>
+    </div>
+
+    <div class="panel">
+      <div class="toolbar toolbar--wrap">
+        <button class="btn small" id="export-html" type="button">HTML 저장</button>
+        <button class="btn small ghost" id="export-md" type="button">Markdown 저장</button>
+        <button class="btn small ghost" id="export-json" type="button">사양 JSON</button>
+        <button class="btn small ghost" id="print-card" type="button">인쇄 · PDF</button>
+        <label class="file">
+          <input type="file" id="import-json" accept="application/json,.json">
+          <span>사양 불러오기</span>
+        </label>
+      </div>
+      <p class="hint" id="export-status" aria-live="polite">검사를 통과해야 저장할 수 있습니다.</p>
+      <div class="preview">
+        <iframe id="card-frame" title="판독 카드 미리보기" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="method" class="sec" aria-labelledby="method-title">
+  <div class="wrap">
+    <div class="sec__head">
+      <p class="sec__num">05 — 규칙</p>
+      <h2 id="method-title">무엇을 막고, 무엇을 남기는가</h2>
+    </div>
+
+    <div class="method">
+      <div class="mcard">
+        <span class="mnum">RULE 1</span>
+        <h3>추정 어휘를 막습니다</h3>
+        <p>「로 보인다」·「아마」·「추정」 같은 말이 관찰·근거에 들어가면 오류입니다. 카드 위에서 보이는 것과 생각한 것을 섞으면, 읽는 사람은 어디까지가 관찰인지 알 수 없습니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 2</span>
+        <h3>화면 밖 신원을 막습니다</h3>
+        <p>「열사」·「독립운동가」·「수감」처럼 이미지에 적혀 있지 않은 신원·맥락을 관찰란에 쓰면 오류입니다. 그런 서술은 기록 바깥의 지식이며, 필요하면 출처와 함께 따로 적어야 합니다.</p>
+      </div>
+      <div class="mcard">
+        <span class="mnum">RULE 3</span>
+        <h3>「판독 불가」 0건을 의심합니다</h3>
+        <p>모든 것이 읽혔다고 적은 카드는 대개 읽히지 않는 것을 지운 카드입니다. 판독 불가·확정 불가 표현이 하나도 없으면 생성되지 않습니다. 한계가 비어 있어도 마찬가지입니다.</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#8a3033" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
+      <p>올린 이미지는 어디로도 전송되지 않습니다. 표시 좌표·문장·사양은 이 탭 안에서만 계산되고, 저장은 내려받기로만 됩니다. 기록물에는 비공개 정보가 들어갈 수 있으므로 이 기본값을 바꾸지 않았습니다.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <strong>Reading Card</strong>
+        <p>기록물 한 면에서 읽히는 것과 읽히지 않는 것을 나눠 표시하고, 추정·단정·한계 누락을 검사해 인쇄 가능한 카드 한 장으로 만듭니다. 카드는 결론이 아니라 판독의 경계입니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 링크">
+        <a href="https://github.com/changgi/reading-card-studio">GitHub 저장소</a>
+        <a href="https://github.com/changgi/reading-card-studio/blob/main/README.md">사용 안내</a>
+        <a href="https://github.com/changgi/reading-card-studio/blob/main/LICENSE">MIT 라이선스</a>
+        <a href="#method">검사 규칙</a>
+        <a href="https://changgi.archives.ai.kr/">만든 사람</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 송창기 · MIT License · 개인정보 처리 없음(no server)</span>
+      <span>버전 <code>v1.0.0</code> · 외부 CDN 0 · 정적 페이지</span>
+    </div>
+  </div>
+</footer>
+
+<noscript>
+  <p style="padding:16px;background:#f6e0dc;color:#6f2f10">이 도구는 브라우저에서 카드를 만듭니다. JavaScript를 켜 주세요.</p>
+</noscript>
+
+<script src="https://changgi.archives.ai.kr/hub/hub-nav.js" data-group="g4" defer></script>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>

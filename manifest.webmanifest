@@ -1,0 +1,15 @@
+{
+  "name": "판독 카드 — 읽히는 것만 표시하기",
+  "short_name": "Reading Card",
+  "description": "기록물 이미지에 읽힘·일부·판독 불가를 표시하고 추정·단정·한계 누락을 검사해 카드 한 장으로",
+  "lang": "ko",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f4efe3",
+  "theme_color": "#8a3033",
+  "icons": [
+    { "src": "assets/favicon-32.png", "sizes": "32x32", "type": "image/png" },
+    { "src": "assets/apple-touch-icon.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}

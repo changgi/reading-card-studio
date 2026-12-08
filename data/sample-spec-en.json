@@ -1,0 +1,232 @@
+{
+  "title": "One specimen card — mark only what is legible",
+  "subtitle": "A single face of a practice specimen. This card separates what is actually readable here from what is not.",
+  "promise": "Only what the eye can confirm on this drawing is marked. Every person and number is synthetic; nothing is inferred.",
+  "watermark": "SPECIMEN",
+  "image": {
+    "kind": "builtin",
+    "path": "assets/specimen.svg"
+  },
+  "meta": [
+    [
+      "Title",
+      "Specimen record card — a drawing for reading practice (not a real record)"
+    ],
+    [
+      "Identifier",
+      "SPEC-2026-1209 · fictional form “Garam City Archives specimen card”"
+    ],
+    [
+      "Producer",
+      "Synthetic — no real producing agency. Drawn by this tool for practice in reading discipline."
+    ],
+    [
+      "Holder",
+      "assets/specimen.svg in this repository. No physical holding institution."
+    ],
+    [
+      "Period",
+      "A drawing has no capture or entry date. The era glyphs on screen are letterform practice."
+    ],
+    [
+      "Rights",
+      "B · synthetic drawing — made by this repository, so no clearance is needed."
+    ],
+    [
+      "Reading note",
+      "When applied to a real record, compare the holding institution's description and the original first."
+    ]
+  ],
+  "markers": [
+    {
+      "n": 1,
+      "label": "Name field (氏名)",
+      "status": "read",
+      "box": [
+        18.6,
+        13.1,
+        41,
+        9.1
+      ],
+      "chip": [
+        15,
+        11
+      ],
+      "observe": "Three ink characters run along the cell to the right of the printed 氏名. The strokes are drawn for this specimen.",
+      "basis": "The printed rule and the ink strokes differ in weight and in tremble.",
+      "limit": "Which characters they are is not settled — the letterforms are a drawing, so they cannot be checked against a real hand."
+    },
+    {
+      "n": 2,
+      "label": "Age / birth field",
+      "status": "partial",
+      "box": [
+        18.6,
+        23.7,
+        41,
+        8.9
+      ],
+      "chip": [
+        15,
+        21.5
+      ],
+      "observe": "Small handwriting overlaps the printed “年 月 日生”. Two glyphs shaped like an era name sit at the left.",
+      "basis": "Printed type and ink differ in weight and colour.",
+      "limit": "The handwritten digits are unreadable at this resolution, and whether the cell holds an age or an era date is also undetermined."
+    },
+    {
+      "n": 3,
+      "label": "Height field",
+      "status": "partial",
+      "box": [
+        18.6,
+        34,
+        41,
+        8.9
+      ],
+      "chip": [
+        15,
+        32
+      ],
+      "observe": "One digit is inked into each gap between the printed 尺, 寸 and 分.",
+      "basis": "Ink fills the spaces left between printed characters.",
+      "limit": "The digit before 尺 is unreadable. The pre-metric units are not converted, because the scale in use is not settled."
+    },
+    {
+      "n": 4,
+      "label": "Marks — empty",
+      "status": "read",
+      "box": [
+        18.6,
+        44.3,
+        41,
+        11.1
+      ],
+      "chip": [
+        15,
+        42
+      ],
+      "observe": "No stroke at all in the writing area of the 特徵 cell.",
+      "basis": "The two cells above in the same column carry ink, which gives a comparison.",
+      "limit": "Whether it was left empty or written on and erased cannot be determined from this drawing."
+    },
+    {
+      "n": 5,
+      "label": "Fingerprint number",
+      "status": "partial",
+      "box": [
+        18.6,
+        56.9,
+        41,
+        14
+      ],
+      "chip": [
+        15,
+        55
+      ],
+      "observe": "Digits are inked in two tiers, above and below the dotted rule to the right of “No.”.",
+      "basis": "The dotted line is printed; the digits sit in two bands on either side of it.",
+      "limit": "The lower tier is unreadable, and the numbering system behind the value is not stated on the face."
+    },
+    {
+      "n": 6,
+      "label": "Red digits, margin",
+      "status": "partial",
+      "box": [
+        10,
+        4.6,
+        46,
+        6
+      ],
+      "chip": [
+        7,
+        2.5
+      ],
+      "observe": "Two sets of red inked digits sit in the margin above the printed frame, one at the left and one at the right.",
+      "basis": "Colour and weight differ from the black ink inside the frame, and the digits lie outside the printed rule.",
+      "limit": "The right-hand set overlaps itself and is unreadable. What either number refers to is not stated on the face."
+    },
+    {
+      "n": 7,
+      "label": "Profile photograph",
+      "status": "read",
+      "box": [
+        61.5,
+        14.3,
+        15,
+        32.3
+      ],
+      "chip": [
+        58,
+        12
+      ],
+      "observe": "A profile figure in front of a brick wall, with a paper strip hanging behind the shoulder.",
+      "basis": "The strip's width and angle line up with the strip in the photograph on the right.",
+      "limit": "Whether the strip is one piece over the shoulder or two pieces front and back cannot be determined from the drawing."
+    },
+    {
+      "n": 8,
+      "label": "White-painted stroke",
+      "status": "unread",
+      "box": [
+        84,
+        32.9,
+        6,
+        8.6
+      ],
+      "chip": [
+        81,
+        31
+      ],
+      "observe": "White strokes are painted across the chest of the frontal photograph.",
+      "basis": "The strokes are brighter than anything else in the print and ignore the folds of the clothing — they sit on the print, not in the scene.",
+      "limit": "How many characters, and which, is unreadable. Whether the long horizontal stroke at the bottom belongs to a character is also undetermined."
+    },
+    {
+      "n": 9,
+      "label": "Photograph background",
+      "status": "read",
+      "box": [
+        79,
+        14.9,
+        13,
+        5.1
+      ],
+      "chip": [
+        76,
+        13
+      ],
+      "observe": "Both photographs were taken in front of the same brick wall with the same coursing.",
+      "basis": "Brick course height and joint spacing match across the two photographs.",
+      "limit": "Which building it is is not stated on the face."
+    },
+    {
+      "n": 10,
+      "label": "Physical condition",
+      "status": "partial",
+      "box": [
+        7,
+        85.7,
+        86,
+        5.7
+      ],
+      "chip": [
+        4,
+        84
+      ],
+      "observe": "A brown stain spreads along the lower edge, and thin slanted lines cross the card.",
+      "basis": "The stain follows the edge outline regardless of the printed rule.",
+      "limit": "The cause of the stain cannot be determined from a visual image."
+    }
+  ],
+  "sources": [
+    "Drawing — assets/specimen.svg in this repository (synthetic). Unrelated to any real record or holding institution.",
+    "Form reference — the set of fields follows early twentieth-century surveillance-card forms, but every person, number and agency is fictional.",
+    "Viewed — 9 December 2026."
+  ],
+  "notices": [
+    "Reading limit — this card covers one face of a drawing. A field not marked here means “not on this face”, not “not in the record”.",
+    "Rights — this drawing is synthetic and made by the repository. With a real record, check the holding institution's terms first.",
+    "Ethics — with a real person's card, the card states that the subject could not refuse the photograph."
+  ]
+}
