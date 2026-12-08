@@ -336,8 +336,8 @@ table.meta td{background:var(--cell);padding:9px 13px;border:1px solid var(--lin
 .foot h2{font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.1em;color:var(--faint);margin:0 0 8px}
 .foot p{color:var(--faint);font-size:12.8px;line-height:1.75;margin:0 0 10px}
 .foot b{color:var(--ink)}
-.wm{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
-.wm span{font:700 clamp(20px,4vw,34px)/1 ui-monospace,monospace;letter-spacing:.3em;color:rgba(29,27,23,.14);transform:rotate(-18deg)}
+.wm{position:absolute;right:12px;bottom:12px;pointer-events:none}
+.wm span{display:inline-block;font:700 11px/1.4 ui-monospace,monospace;letter-spacing:.22em;color:rgba(138,48,51,.62);border:1px solid rgba(138,48,51,.42);border-radius:3px;padding:3px 7px;background:rgba(255,253,246,.55)}
 @media print{
   @page{size:A4;margin:14mm}
   body{background:#fff;font-size:10.5pt}
